@@ -4,10 +4,19 @@ import { useNavigate } from "react-router-dom";
 import { useProducts } from "../context/ProductContext";
 
 const AddProduct = () => {
-  const formId = useId();
   const navigate = useNavigate();
   const { addProduct } = useProducts();
   const formRef = useRef(null);
+
+  // Generate explicit unique IDs for accurate accessible element mapping
+  const nameId = useId();
+  const priceId = useId();
+  const categoryId = useId();
+  const imageId = useId();
+  const descId = useId();
+  const ratingId = useId();
+  const badgeId = useId();
+
   const [formData, setFormData] = useState({
     name: "",
     price: "",
@@ -62,107 +71,117 @@ const AddProduct = () => {
   };
 
   return (
-    <section className="max-w-4xl mx-auto px-6 py-14">
+    <section className="max-w-4xl mx-auto px-6 py-14 text-dried-thyme">
+      {/* Page Heading */}
       <div className="mb-12">
-        <p className="text-xs tracking-widest uppercase mb-2 text-neutral-500">
+        <p className="text-xs tracking-widest uppercase mb-2 opacity-60 font-semibold">
           Admin portal
         </p>
-        <h1 className="text-5xl font-serif font-medium mb-3">
+        <h1 className="text-5xl font-serif font-medium mb-3 lowercase">
           Add a product<span className="text-antique-rose">.</span>
         </h1>
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm opacity-70">
           Fill in the details below to publish a new piece to the shop.
         </p>
       </div>
 
       <form
         ref={formRef}
-        id={formId}
         onSubmit={handleSubmit}
         className="space-y-10"
       >
+        {/* Name and Price Inputs */}
         <div className="grid gap-10 md:grid-cols-2">
-          <label className="block">
-            <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+          <div className="block">
+            <label htmlFor={nameId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
               Product name *
-            </span>
+            </label>
             <input
+              id={nameId}
               name="name"
               type="text"
               value={formData.name}
               onChange={handleChange}
               placeholder="Linen Denim Jacket"
               required
-              className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none"
+              className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none font-medium focus:border-dried-thyme transition-colors text-dried-thyme placeholder:text-dried-thyme/30"
             />
-          </label>
-          <label className="block">
-            <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+          </div>
+          <div className="block">
+            <label htmlFor={priceId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
               Price ($) *
-            </span>
+            </label>
             <input
+              id={priceId}
               name="price"
               type="number"
               value={formData.price}
               onChange={handleChange}
               placeholder="89"
               required
-              className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none"
+              className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none font-medium focus:border-dried-thyme transition-colors text-dried-thyme placeholder:text-dried-thyme/30"
             />
-          </label>
+          </div>
         </div>
 
+        {/* Category and Image URL Inputs */}
         <div className="grid gap-10 md:grid-cols-2">
-          <label className="block">
-            <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+          <div className="block">
+            <label htmlFor={categoryId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
               Category *
-            </span>
+            </label>
             <input
+              id={categoryId}
               name="category"
               type="text"
               value={formData.category}
               onChange={handleChange}
               placeholder="Outerwear"
               required
-              className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none"
+              className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none font-medium focus:border-dried-thyme transition-colors text-dried-thyme placeholder:text-dried-thyme/30"
             />
-          </label>
-          <label className="block">
-            <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+          </div>
+          <div className="block">
+            <label htmlFor={imageId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
               Image URL *
-            </span>
+            </label>
             <input
+              id={imageId}
               name="image"
               type="url"
               value={formData.image}
               onChange={handleChange}
               placeholder="https://..."
               required
-              className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none"
+              className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none font-medium focus:border-dried-thyme transition-colors text-dried-thyme placeholder:text-dried-thyme/30"
             />
-          </label>
+          </div>
         </div>
 
-        <label className="block">
-          <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+        {/* Description Field */}
+        <div className="block">
+          <label htmlFor={descId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
             Description
-          </span>
+          </label>
           <textarea
+            id={descId}
             name="description"
             value={formData.description}
             onChange={handleChange}
             placeholder="A short, evocative description..."
             rows="4"
-            className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none resize-none"
+            className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none resize-none font-medium focus:border-dried-thyme transition-colors text-dried-thyme placeholder:text-dried-thyme/30"
           />
-        </label>
+        </div>
 
+        {/* Rating and Badge Inputs */}
         <div className="grid gap-10 md:grid-cols-2">
-          <label className="block">
-            <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+          <div className="block">
+            <label htmlFor={ratingId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
               Rating
-            </span>
+            </label>
             <input
+              id={ratingId}
               name="rating"
               type="number"
               min="0"
@@ -170,41 +189,46 @@ const AddProduct = () => {
               step="0.1"
               value={formData.rating}
               onChange={handleChange}
-              className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none"
+              className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none font-medium focus:border-dried-thyme transition-colors text-dried-thyme"
             />
-          </label>
+          </div>
           <div className="block">
-            <span className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+            <label htmlFor={badgeId} className="block text-xs uppercase tracking-[0.35em] opacity-70 font-semibold">
               Badge
-            </span>
+            </label>
             <select
+              id={badgeId}
               name="badge"
               value="none"
               disabled
-              className="mt-2 w-full border-b border-neutral-300 bg-transparent pb-2 text-base outline-none cursor-not-allowed"
+              className="mt-2 w-full border-b border-dried-thyme/30 bg-transparent pb-2 text-base outline-none cursor-not-allowed font-medium text-dried-thyme opacity-50"
             >
               <option>None</option>
             </select>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4 items-center">
+        {/* Action Controls Container */}
+        <div className="flex flex-wrap gap-4 items-center pt-4">
           <button
             type="submit"
             disabled={status.loading}
-            className="bg-dried-thyme text-champagne py-4 px-8 uppercase text-sm tracking-widest hover:bg-opacity-90 transition-colors"
+            className="bg-dried-thyme text-champagne py-4 px-8 uppercase text-xs font-bold tracking-widest hover:opacity-90 disabled:opacity-50 transition-opacity rounded shadow"
           >
             {status.loading ? "Publishing…" : "Publish Product"}
           </button>
-          <span className="text-sm text-neutral-500">
+          <span className="text-xs tracking-wide opacity-60 font-semibold">
             or cancel and return once complete.
           </span>
         </div>
 
+        {/* Status Messaging Feedback Labels */}
         {status.success && (
-          <p className="text-sm text-green-600">{status.success}</p>
+          <p className="text-sm font-semibold tracking-wide text-green-600 animate-fadeIn">{status.success}</p>
         )}
-        {status.error && <p className="text-sm text-red-600">{status.error}</p>}
+        {status.error && (
+          <p className="text-sm font-semibold tracking-wide text-antique-rose animate-fadeIn">{status.error}</p>
+        )}
       </form>
     </section>
   );

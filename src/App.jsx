@@ -32,41 +32,36 @@ function App() {
     <ProductProvider>
       <BrowserRouter>
         <div
-          className={`min-h-screen transition-colors duration-300 ${darkMode ? "bg-neutral-900 text-champagne" : "bg-champagne text-dried-thyme"}`}
+          className={`min-h-screen font-sans selection:bg-blush transition-colors duration-300 ${
+            darkMode 
+              ? "bg-neutral-900 text-champagne selection:text-neutral-900" 
+              : "bg-champagne text-dried-thyme"
+          }`}
         >
+          {/* Top Navigation Bar adhering strictly to reference design spacing */}
           <nav
-            className={`sticky top-0 z-40 border-b ${darkMode ? "border-neutral-800 bg-neutral-900/90" : "border-bisque bg-champagne/90"} backdrop-blur-md px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4`}
+            className={`sticky top-0 z-40 border-b backdrop-blur-md px-8 py-6 flex flex-row items-center justify-between transition-colors duration-300 ${
+              darkMode 
+                ? "border-neutral-800 bg-neutral-900/90" 
+                : "border-bisque/30 bg-champagne/90"
+            }`}
           >
-            <div className="flex items-center gap-12 w-full md:w-auto justify-between">
-              <h1 className="text-3xl font-serif font-bold tracking-tight">
-                april<span className="text-antique-rose">.</span>
-              </h1>
-              <div className="flex items-center gap-6">
-                <DarkModeToggle
-                  darkMode={darkMode}
-                  toggleDarkMode={() => setDarkMode((prev) => !prev)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setIsCartOpen(true)}
-                  className="relative p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
-                >
-                  <ShoppingBag className="w-5 h-5" />
-                  {cart.length > 0 && (
-                    <span className="absolute top-0 right-0 bg-dried-thyme text-champagne text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                      {cart.length}
-                    </span>
-                  )}
-                </button>
-              </div>
-            </div>
+            {/* Logo */}
+            <h1 className="text-2xl font-serif font-bold tracking-tight lowercase">
+              april<span className="text-antique-rose">.</span>
+            </h1>
 
-            <div className="flex flex-wrap gap-8 text-sm font-medium tracking-widest uppercase">
+            {/* Navigation Links with PURE TEXT strings for stable testing selectors */}
+            <div className="flex items-center gap-8 text-xs font-semibold tracking-widest uppercase">
               <NavLink
                 to="/"
                 end
                 className={({ isActive }) =>
-                  `pb-1 transition-colors ${isActive ? "border-b-2 border-dried-thyme text-dried-thyme" : "hover:text-antique-rose"}`
+                  `pb-1 transition-all duration-200 border-b-2 ${
+                    isActive 
+                      ? "border-dried-thyme text-dried-thyme dark:border-champagne dark:text-champagne font-bold" 
+                      : "border-transparent opacity-60 hover:opacity-100 hover:text-antique-rose"
+                  }`
                 }
               >
                 Home
@@ -74,7 +69,11 @@ function App() {
               <NavLink
                 to="/shop"
                 className={({ isActive }) =>
-                  `pb-1 transition-colors ${isActive ? "border-b-2 border-dried-thyme text-dried-thyme" : "hover:text-antique-rose"}`
+                  `pb-1 transition-all duration-200 border-b-2 ${
+                    isActive 
+                      ? "border-dried-thyme text-dried-thyme dark:border-champagne dark:text-champagne font-bold" 
+                      : "border-transparent opacity-60 hover:opacity-100 hover:text-antique-rose"
+                  }`
                 }
               >
                 Shop
@@ -82,15 +81,41 @@ function App() {
               <NavLink
                 to="/add-product"
                 className={({ isActive }) =>
-                  `pb-1 transition-colors ${isActive ? "border-b-2 border-dried-thyme text-dried-thyme" : "hover:text-antique-rose"}`
+                  `pb-1 transition-all duration-200 border-b-2 ${
+                    isActive 
+                      ? "border-dried-thyme text-dried-thyme dark:border-champagne dark:text-champagne font-bold" 
+                      : "border-transparent opacity-60 hover:opacity-100 hover:text-antique-rose"
+                  }`
                 }
               >
                 Add Product
               </NavLink>
             </div>
+
+            {/* Interactive Functional Controls */}
+            <div className="flex items-center gap-4">
+              <DarkModeToggle
+                darkMode={darkMode}
+                toggleDarkMode={() => setDarkMode((prev) => !prev)}
+              />
+              <button
+                type="button"
+                onClick={() => setIsCartOpen(true)}
+                className="relative p-1 hover:opacity-70 transition-opacity"
+                aria-label="Open cart"
+              >
+                <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
+                {cart.length > 0 && (
+                  <span className="absolute -top-1 -right-2 bg-antique-rose text-champagne text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scaleIn">
+                    {cart.length}
+                  </span>
+                )}
+              </button>
+            </div>
           </nav>
 
-          <main className="max-w-7xl mx-auto px-6 py-12">
+          {/* Core Content Layout Viewport Router */}
+          <main className="w-full">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/shop" element={<Shop addToCart={addToCart} />} />
@@ -99,28 +124,26 @@ function App() {
             </Routes>
           </main>
 
+          {/* Slide-out Sidebar Drawer for Cart view */}
           <Cart
             isOpen={isCartOpen}
             onClose={() => setIsCartOpen(false)}
             cartItems={cart}
           />
 
+          {/* Bottom Feedback Notification Banner */}
           {toastMessage && (
-            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-dried-thyme text-champagne px-6 py-3 rounded shadow-lg transition-opacity duration-300 z-50 flex items-center space-x-2">
+            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-dried-thyme text-champagne px-6 py-3 rounded-md shadow-xl transition-all duration-300 z-50 flex items-center space-x-3 border border-bisque/20">
               <svg
-                className="w-5 h-5 text-champagne"
+                className="w-4 h-4 text-blush"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
+                strokeWidth="2.5"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 13l4 4L19 7"
-                ></path>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              <span className="font-medium text-sm tracking-wide">
+              <span className="font-sans text-xs font-bold tracking-widest uppercase">
                 {toastMessage}
               </span>
             </div>
