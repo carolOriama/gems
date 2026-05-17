@@ -9,6 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "json-server --watch db.json --port 5000",
+    "sync-db": "node scripts/sync-db.mjs",
+    "fetch-catalog-images": "node scripts/fetch-catalog-images.mjs",
     "test": "vitest",
     "test:watch": "vitest watch"
   },

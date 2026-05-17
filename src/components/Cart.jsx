@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
+import { resolveProductImageUrl } from '../utils/productImages';
 
 const Cart = ({ isOpen, onClose, cartItems }) => {
+  const [fallbackIndexes, setFallbackIndexes] = useState(new Set());
   const [failedImages, setFailedImages] = useState(new Set());
   const grandTotal = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   const handleImageError = (index) => {
-    setFailedImages(prev => new Set([...prev, index]));
+    if (!fallbackIndexes.has(index)) {
+      setFallbackIndexes((prev) => new Set([...prev, index]));
+      return;
+    }
+    setFailedImages((prev) => new Set([...prev, index]));
   };
 
   return (
@@ -52,14 +58,19 @@ const Cart = ({ isOpen, onClose, cartItems }) => {
               {cartItems.map((item, index) => (
                 <div key={index} className="flex gap-4">
                   <div className="w-20 h-24 bg-gradient-to-br from-bisque to-blush flex-shrink-0 rounded overflow-hidden">
-                    {item.image && !failedImages.has(index) ? (
+                    {!failedImages.has(index) ? (
                       <img 
-                        src={item.image} 
+                        src={resolveProductImageUrl(
+                          fallbackIndexes.has(index) ? "" : item.image,
+                          item.name,
+                          item.category,
+                          item.id,
+                          item.description,
+                        )} 
                         alt={item.name} 
                         className="w-full h-full object-cover"
                         onError={() => handleImageError(index)}
                         loading="lazy"
-                        crossOrigin="anonymous"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-[10px] text-neutral-400 text-center px-1">

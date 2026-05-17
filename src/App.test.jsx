@@ -96,7 +96,7 @@ describe("App routing and product pages", () => {
 
     await waitFor(() =>
       expect(mockFetch).toHaveBeenCalledWith(
-        "http://localhost:5000/products",
+        "/api/products",
         expect.objectContaining({ method: "POST" }),
       ),
     );

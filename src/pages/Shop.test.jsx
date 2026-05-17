@@ -64,7 +64,7 @@ describe("Shop page admin edit flow", () => {
 
     await waitFor(() =>
       expect(mockFetch).toHaveBeenCalledWith(
-        "http://localhost:5000/products/1",
+        "/api/products/1",
         expect.objectContaining({ method: "PATCH" }),
       ),
     );
